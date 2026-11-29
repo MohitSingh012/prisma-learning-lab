@@ -8,20 +8,21 @@ datasource db {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  firstName String   @map("first_name")
-  lastName  String   @map("last_name")
-  email     String   @unique
-  phone     String?  @unique
+  id        Int       @id @default(autoincrement())
+  firstName String    @map("first_name")
+  lastName  String    @map("last_name")
+  email     String    @unique
+  phone     String?   @unique
   age       Int?
-  salary    Decimal  @db.Decimal(10, 2)
-  isActive  Boolean  @default(true)
+  salary    Decimal   @db.Decimal(10, 2)
+  isActive  Boolean   @default(true)
   bio       String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   profile   Profile?
   posts     Post[]
   courses   Course[]
+  deletedAt DateTime?
 
   @@map("users")
 }
